@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="eyebrow">TECHNOVA · PRODUCT ENGINEERING LAB</p>
+    <h1>College Management System</h1>
+    <p class="subtitle">Student records, course filtering, and dashboard</p>
+  </header>
+
+  <main class="page-layout">
+    <!-- Dashboard cards are populated by JavaScript using GET /api/dashboard. -->
+    <section class="dashboard" aria-label="Dashboard">
+      <article class="stat-card"><p class="stat-label">Total students</p><p class="stat-value" id="total-students">—</p></article>
+      <article class="stat-card"><p class="stat-label">Courses represented</p><p class="stat-value" id="total-courses">—</p></article>
+      <article class="stat-card"><p class="stat-label">Departments represented</p><p class="stat-value" id="total-departments">—</p></article>
+      <article class="stat-card"><p class="stat-label">Students by course</p><ul id="course-counts" class="course-counts"><li>Loading...</li></ul></article>
+    </section>
+
+    <section class="panel form-panel">
+      <h2 id="form-title">Add a student</h2>
+      <p class="muted">Complete the form and save the record.</p>
+      <form id="student-form">
+        <input type="hidden" id="student-id">
+        <label for="full-name">Full name</label>
+        <input id="full-name" maxlength="100" required placeholder="e.g. Aarav Patel">
+        <label for="email">Email address</label>
+        <input id="email" type="email" maxlength="150" required placeholder="student@example.com">
+        <label for="phone">Phone number</label>
+        <input id="phone" type="tel" maxlength="25" required pattern="[0-9+() -]{7,25}" placeholder="+91 9876543210">
+        <label for="course">Course</label>
+        <select id="course" required>
+          <option value="">Choose a course</option>
+          <option>MCA</option><option>BCA</option><option>B.Tech</option><option>B.Sc IT</option><option>MBA</option>
+        </select>
+        <label for="department">Department</label>
+        <select id="department" required>
+          <option value="">Choose a department</option>
+          <option>Computer Applications</option><option>Computer Engineering</option>
+          <option>Information Technology</option><option>Management Studies</option><option>Science</option>
+        </select>
+        <label for="semester">Semester</label>
+        <input id="semester" type="number" min="1" max="12" step="1" required placeholder="1 to 12">
+        <div class="button-row">
+          <button type="submit" id="save-button">Save student</button>
+          <button type="button" id="cancel-edit" class="secondary hidden">Cancel edit</button>
+        </div>
+      </form>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel records-panel">
+      <div class="list-heading"><div><h2>Student records</h2><p class="muted">Filter by course or search records.</p></div>
+        <button type="button" id="refresh-button" class="secondary">Refresh</button>
+      </div>
+      <div class="filter-row">
+        <div class="filter-control"><label for="course-filter">Filter by course</label>
+          <select id="course-filter">
+            <option value="">All courses</option><option>MCA</option><option>BCA</option><option>B.Tech</option><option>B.Sc IT</option><option>MBA</option>
+          </select>
+        </div>
+        <div class="filter-control search-control"><label for="search">Search name, email, phone, or department</label>
+          <input id="search" type="search" placeholder="Type to search">
+        </div>
+      </div>
+      <p id="student-count" class="muted">Loading students...</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Course</th><th>Department</th><th>Semester</th><th>Actions</th></tr></thead>
+          <tbody id="students-table-body"><!-- JavaScript inserts rows here. --></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer>Classroom starter project · Use fictional data during practice.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
